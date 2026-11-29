@@ -50,6 +50,14 @@ public final class CuriosCompat {
 				.isPresent();
 	}
 
+	/** 玩家身上是否戴著禁止火把；客戶端只用來畫排斥範圍，伺服器端效果仍由 Curio tick 執行。 */
+	public static boolean hasInterdictionTorch(Player player) {
+		return CuriosApi.getCuriosInventory(player)
+				.resolve()
+				.flatMap(handler -> handler.findFirstCurio(PEBlocks.INTERDICTION_TORCH.asItem()))
+				.isPresent();
+	}
+
 	/** 玩家身上是否戴著大天使的懲戒；客戶端與伺服器都可以查。 */
 	public static boolean hasArchangel(Player player) {
 		return !findArchangel(player).isEmpty();

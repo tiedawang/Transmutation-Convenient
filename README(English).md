@@ -1,6 +1,6 @@
-[中文版介紹文檔(中文版的介紹文檔只適用於本項目的 0.9.4版本)](./README.md)
+[中文版介紹文檔(中文版的介紹文檔只適用於本項目的 0.10.4版本)](./README.md)
 
-(This document applies to version 0.7.3)
+(This document applies to version 0.10.4)
 
 # Transmutation Convenient
 
@@ -65,6 +65,11 @@
 
 - Added the `Potent Philosopher's Stone`. Combining it with an item yields that item's smelting result without consuming the `Potent Philosopher's Stone`; it also functions as flint and steel.
 
+- Added the `Combo Stone` (formerly `1.7. Stone`), which can be worn as a Curios `necklace` or `charm`; it also works while placed in the hotbar or in the main/offhand. When the player attacks a mob or player, it applies 3 seconds of the `Curse of the Ancient Version`, causing the target to lose its hurt cooldown, and applies a brief `Stun` (0.2 seconds; this is not a potion effect); creatures and players affected by `Stun` cannot move, turn their view, or attack. Holding the left mouse button while aiming at a non-block, non-air entity is treated as continuously pressing the left mouse button.
+    > The `Combo Stone` cannot be crafted and can only drop from a `Villager` with the `Master` profession level; its EMC value is 16,000.
+
+- Using `F3+B` to enable hitbox display lets the player see the repulsion range of ProjectE's `Interdiction Torch` block as a blue wireframe; wearing the `Interdiction Torch` in the Curios API `charm` slot shows the same wireframe around the player.
+
 ### Issues found and fixed:
 
 - Fixed an issue in the Re:Avaritia integration where items crafted with the `Extreme Smithing Table` received automatically assigned EMC values far lower than the total EMC value of their ingredients.
@@ -72,6 +77,8 @@
 - Fixed an issue where the behavior of `/sePE true` and `/tcPE false` modifying items and crafting recipes did not cause their EMC values to change.
 
 - Fixed the issues where `players could sometimes drag items into the Black Hole Bucket with the mouse, but sometimes could not` and `right-clicking an item in the Black Hole Bucket would take out only one item instead of 50%`.
+
+- Fixed an issue where the `Combo Stone` caused severe instability in the player's attack hit rate.
 
 ---
 

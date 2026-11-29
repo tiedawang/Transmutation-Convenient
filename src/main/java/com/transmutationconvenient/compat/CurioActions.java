@@ -37,6 +37,12 @@ public final class CurioActions {
 		return result instanceof Boolean value && value;
 	}
 
+	/** 玩家身上是否戴著禁止火把（Curios 護符）；只用於客戶端範圍顯示。 */
+	public static boolean hasInterdictionTorch(Player player) {
+		Object result = invoke("hasInterdictionTorch", Player.class, player);
+		return result instanceof Boolean value && value;
+	}
+
 	private static Object invoke(String method, Class<?> parameter, Object argument) {
 		if (!ModList.get().isLoaded("curios")) {
 			return null;
