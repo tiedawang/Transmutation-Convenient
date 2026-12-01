@@ -1,6 +1,6 @@
-[中文版介紹文檔(中文版的介紹文檔只適用於本項目的 0.10.4版本)](./README.md)
+[中文版介紹文檔(中文版的介紹文檔只適用於本項目的 0.11.4版本)](./README.md)
 
-(This document applies to version 0.10.4)
+(This document applies to version 0.11.4)
 
 # Transmutation Convenient
 
@@ -69,6 +69,8 @@
     > The `Combo Stone` cannot be crafted and can only drop from a `Villager` with the `Master` profession level; its EMC value is 16,000.
 
 - Using `F3+B` to enable hitbox display lets the player see the repulsion range of ProjectE's `Interdiction Torch` block as a blue wireframe; wearing the `Interdiction Torch` in the Curios API `charm` slot shows the same wireframe around the player.
+
+- Added the `Dawn Machine` block. Once placed, it fully lights a large area centered on it, and makes the color of the sky observed by players inside the area turn `daytime`; the `Dawn Machine` is crafted from `Red Matter` from ProjectE and `Glowstone` from vanilla Minecraft.
 
 ### Issues found and fixed:
 

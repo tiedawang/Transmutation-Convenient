@@ -2,6 +2,7 @@ package com.transmutationconvenient.registry;
 
 import com.transmutationconvenient.TransmutationConvenientMod;
 import com.transmutationconvenient.machine.AutoVendingMachineBlock;
+import com.transmutationconvenient.machine.DawnMachineBlock;
 import com.transmutationconvenient.pipe.EmcPipeBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -41,6 +42,15 @@ public final class ModBlocks {
 					.mapColor(MapColor.STONE)
 					.requiresCorrectToolForDrops()
 					.strength(3.5F)));
+
+	/** 黎明機器：方塊本身發光 15，並在 1000 格球形範圍內把方塊光與天空光都固定為 15。 */
+	public static final RegistryObject<Block> DAWN_MACHINE = BLOCKS.register(
+			"dawn_machine",
+			() -> new DawnMachineBlock(BlockBehaviour.Properties.of()
+					.mapColor(MapColor.COLOR_ORANGE)
+					.strength(3.5F)
+					.lightLevel(state -> 15)
+					.sound(SoundType.GLASS)));
 
 	private ModBlocks() {
 	}

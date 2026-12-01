@@ -23,5 +23,6 @@
 	"itemGroup.transmutationconvenient": "便捷转化",
 	"key.transmutationconvenient.curio_mode": "切换饰品模式",
 	"item.transmutationconvenient.one_seven_stone": "連擊石",
-	"effect.transmutationconvenient.ancient_curse": "遠古版本的詛咒"
+	"effect.transmutationconvenient.ancient_curse": "遠古版本的詛咒",
+	"block.transmutationconvenient.dawn_machine": "黎明机器"
 }

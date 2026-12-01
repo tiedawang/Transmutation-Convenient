@@ -23,5 +23,6 @@
 	"itemGroup.transmutationconvenient": "Transmutation Convenient",
 	"key.transmutationconvenient.curio_mode": "Curio Mode",
 	"item.transmutationconvenient.one_seven_stone": "Combo Stone",
-	"effect.transmutationconvenient.ancient_curse": "Curse of the Ancient Version"
+	"effect.transmutationconvenient.ancient_curse": "Curse of the Ancient Version",
+	"block.transmutationconvenient.dawn_machine": "Dawn Machine"
 }

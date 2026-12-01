@@ -31,6 +31,10 @@ public final class ModItems {
 			ITEMS.register("auto_vending_machine",
 					() -> new BlockItem(ModBlocks.AUTO_VENDING_MACHINE.get(), new Item.Properties()));
 
+	public static final RegistryObject<Item> DAWN_MACHINE =
+			ITEMS.register("dawn_machine",
+					() -> new BlockItem(ModBlocks.DAWN_MACHINE.get(), new Item.Properties()));
+
 	public static final RegistryObject<Item> BLACK_HOLE_BUCKET =
 			ITEMS.register("black_hole_bucket",
 					() -> new BlackHoleBucketItem(new Item.Properties().stacksTo(1)));
@@ -45,7 +49,7 @@ public final class ModItems {
 			ITEMS.register("one_seven_stone",
 					() -> new Item(new Item.Properties().stacksTo(1)));
 
-	/** 本模組專屬創造模式物品欄「便捷轉化」—— EMC 管道、自動販賣機、黑洞之桶、烈性賢者之石、連擊石。 */
+	/** 本模組專屬創造模式物品欄「便捷轉化」—— EMC 管道、自動販賣機、黎明機器、黑洞之桶、烈性賢者之石、連擊石。 */
 	public static final RegistryObject<CreativeModeTab> TAB = TABS.register(
 			"transmutationconvenient",
 			() -> CreativeModeTab.builder()
@@ -54,6 +58,7 @@ public final class ModItems {
 					.displayItems((params, output) -> {
 						output.accept(EMC_PIPE.get());
 						output.accept(AUTO_VENDING_MACHINE.get());
+						output.accept(DAWN_MACHINE.get());
 						output.accept(BLACK_HOLE_BUCKET.get());
 						output.accept(POTENT_PHILOSOPHERS_STONE.get());
 						output.accept(ONE_SEVEN_STONE.get());

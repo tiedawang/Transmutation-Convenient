@@ -1,6 +1,6 @@
-[Introduction in English version(The English version of the documentation applies only to version 0.10.4)](./README(English).md)
+[Introduction in English version(The English version of the documentation applies only to version 0.11.4)](./README(English).md)
 
-(本文檔目前僅適用本項目的 0.10.4 版本)
+(本文檔目前僅適用本項目的 0.11.4 版本)
 
 # Transmutation Convenient - 便捷转化
 
@@ -69,6 +69,8 @@
     > `連擊石` 無法合成，只能由職業等級為 `大師` 的 `村民` 掉落，且 EMC 值為 16000。
 
 - 使玩家使用 `F3+B` 開啟碰撞箱顯示時，可以看到以藍色線框顯示的《ProjectE》中的 `禁止火把` 方塊與將 `禁止火把` 佩戴在《Curios API》的 `護符` 欄位時的排斥生效範圍。
+
+- 添加 `黎明機器` 方塊，放之後會使以其為中心大範圍的區域內被全部照亮，並使處於其中的玩家觀測到的天空的顏色變為 `白日` ； `黎明機器` 需要使用來自《ProjectE》中的 `紅物質` 與來自《Minecraft》原版的 `螢石` 合成。
 
 ### 已發現並修復的問題:
 

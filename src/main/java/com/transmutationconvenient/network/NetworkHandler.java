@@ -5,11 +5,14 @@ import com.transmutationconvenient.bucket.BlackHoleBucketItem;
 import com.transmutationconvenient.bucket.BlackHoleBucketMenu;
 import com.transmutationconvenient.client.ClientPacketHandlers;
 import com.transmutationconvenient.compat.CurioActions;
+import com.transmutationconvenient.machine.DawnZoneManager;
 import com.transmutationconvenient.util.FillService;
 import com.transmutationconvenient.util.WorkbenchKind;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
@@ -45,7 +48,7 @@ import java.util.function.Supplier;
  */
 public final class NetworkHandler {
 
-	private static final String PROTOCOL = "4";
+	private static final String PROTOCOL = "5";
 
 	public static SimpleChannel CHANNEL;
 
@@ -73,12 +76,33 @@ public final class NetworkHandler {
 				CurioModePacket::encode, CurioModePacket::decode, CurioModePacket::handle);
 		CHANNEL.registerMessage(7, StunPacket.class,
 				StunPacket::encode, StunPacket::decode, StunPacket::handle);
+		CHANNEL.registerMessage(8, DawnZonesPacket.class,
+				DawnZonesPacket::encode, DawnZonesPacket::decode, DawnZonesPacket::handle);
 	}
 
 	/** 伺服器 → 客戶端：同步 ProjectE 精簡狀態，讓創造標籤重建。 */
 	public static void sendProjectESimplification(ServerPlayer player, boolean simplified) {
 		CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
 				new ProjectESimplificationPacket(simplified));
+	}
+
+	/** 伺服器 → 單一玩家：同步他目前維度的黎明機器座標。 */
+	public static void sendDawnZones(ServerPlayer player) {
+		if (CHANNEL == null) {
+			return;
+		}
+		ServerLevel level = player.serverLevel();
+		CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
+				new DawnZonesPacket(level.dimension().location(), DawnZoneManager.positions(level)));
+	}
+
+	/** 伺服器 → 同維度所有玩家：黎明機器新增或移除後更新座標。 */
+	public static void broadcastDawnZones(ServerLevel level) {
+		if (CHANNEL == null) {
+			return;
+		}
+		CHANNEL.send(PacketDistributor.DIMENSION.with(level::dimension),
+				new DawnZonesPacket(level.dimension().location(), DawnZoneManager.positions(level)));
 	}
 
 	/** 客戶端 → 服務端：這個工作台、這些材料，請幫我填進合成格（缺的用 EMC 買）。 */
@@ -266,6 +290,28 @@ public final class NetworkHandler {
 			NetworkEvent.Context context = ctx.get();
 			context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
 					() -> () -> ClientPacketHandlers.applyStun(ticks, yaw, pitch)));
+			context.setPacketHandled(true);
+		}
+	}
+
+	/** 伺服器 → 客戶端：目前維度的黎明機器座標清單。 */
+	public record DawnZonesPacket(ResourceLocation dimension, List<BlockPos> positions) {
+
+		public void encode(FriendlyByteBuf buf) {
+			buf.writeResourceLocation(dimension);
+			buf.writeCollection(positions, FriendlyByteBuf::writeBlockPos);
+		}
+
+		public static DawnZonesPacket decode(FriendlyByteBuf buf) {
+			ResourceLocation dimension = buf.readResourceLocation();
+			List<BlockPos> positions = buf.readCollection(ArrayList::new, FriendlyByteBuf::readBlockPos);
+			return new DawnZonesPacket(dimension, positions);
+		}
+
+		public void handle(Supplier<NetworkEvent.Context> ctx) {
+			NetworkEvent.Context context = ctx.get();
+			context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+					() -> () -> ClientPacketHandlers.applyDawnZones(dimension, positions)));
 			context.setPacketHandled(true);
 		}
 	}

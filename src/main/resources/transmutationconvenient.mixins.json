@@ -8,6 +8,7 @@
 		"ArchangelSmiteInvoker",
 		"BlockItemPlaceMixin",
 		"CraftingMapperGuardMixin",
+		"LightEngineMixin",
 		"NBTManagerMixin",
 		"ProjectEHostileAoeMixin",
 		"RepairTalismanMixin"
@@ -15,7 +16,10 @@
 	"client": [
 		"RecipeTransferServiceMixin",
 		"MinecraftAttackInvoker",
-		"StunMouseMixin"
+		"EmbeddiumWorldSliceMixin",
+		"StunMouseMixin",
+		"DawnSkyClientLevelMixin",
+		"DawnSkyDimensionEffectsMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

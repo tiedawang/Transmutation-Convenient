@@ -1,6 +1,7 @@
 package com.transmutationconvenient.client;
 
 import com.transmutationconvenient.TransmutationConvenientMod;
+import com.transmutationconvenient.machine.DawnZoneManager;
 import com.transmutationconvenient.network.NetworkHandler;
 import com.transmutationconvenient.projecte.ProjectESimplificationClientState;
 import net.minecraft.client.Minecraft;
@@ -23,6 +24,8 @@ public final class ClientEvents {
 	public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
 		ProjectESimplificationClientState.setEnabled(false);
 		StunClientState.clear();
+		DawnZoneManager.clearClientZones();
+		DawnZoneClientRemesh.clear();
 	}
 
 	/** 黑洞之桶的總量數字要畫在物品格之後，才不會被物品圖示遮住。 */

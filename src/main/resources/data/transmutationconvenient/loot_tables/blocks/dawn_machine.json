@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"rolls": 1,
+			"conditions": [
+				{"condition": "minecraft:survives_explosion"}
+			],
+			"entries": [
+				{"type": "minecraft:item", "name": "transmutationconvenient:dawn_machine"}
+			]
+		}
+	],
+	"random_sequence": "transmutationconvenient:blocks/dawn_machine"
+}
