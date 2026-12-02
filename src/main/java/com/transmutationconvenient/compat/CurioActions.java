@@ -27,6 +27,10 @@ public final class CurioActions {
 		invoke("fireArchangel", ServerPlayer.class, player);
 	}
 
+	public static void fireArchangelVolley(ServerPlayer player) {
+		invoke("fireArchangelVolley", ServerPlayer.class, player);
+	}
+
 	public static void toggleArchangel(ServerPlayer player) {
 		invoke("toggleArchangel", ServerPlayer.class, player);
 	}

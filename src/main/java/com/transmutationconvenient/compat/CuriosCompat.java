@@ -64,13 +64,15 @@ public final class CuriosCompat {
 	}
 
 	/**
-	 * 空手右鍵：用大天使的懲戒發射一支箭。
+	 * 右鍵沒有觸發方塊／實體／手持物品互動時，用大天使的懲戒發射一支箭。
 	 *
-	 * <p>直接呼叫 ProjectE 原本的私有 {@code fireArrow}（透過 mixin invoker），
-	 * 所以 EMC 消耗、HomingArrow、音效與發射角度都沿用原版 {@code use} 的行為。
+	 * <p>不要求主手為空：呼叫端已經確認這次右鍵沒有任何互動接手。直接呼叫
+	 * ProjectE 原本的私有 {@code fireArrow}
+	 * （透過 mixin invoker），所以 EMC 消耗、HomingArrow、音效與發射角度都
+	 * 沿用原版 {@code use} 的行為。
 	 */
 	public static void fireArchangel(ServerPlayer player) {
-		if (!player.getMainHandItem().isEmpty()) {
+		if (player.isSpectator()) {
 			return;
 		}
 		ItemStack stack = findArchangel(player);
@@ -82,13 +84,31 @@ public final class CuriosCompat {
 	}
 
 	/**
+	 * 沒有其他左鍵互動接手時：用大天使的懲戒發射 ProjectE 原本的箭簇。
+	 *
+	 * <p>直接呼叫公開的 {@code fireVolley}，所以 10 發箭、每發的 EMC 消耗、
+	 * HomingArrow 與音效都沿用原版。是否要接手由客戶端的輸入回退層判斷，
+	 * 這裡不再檢查手持物品。
+	 */
+	public static void fireArchangelVolley(ServerPlayer player) {
+		if (player.isSpectator()) {
+			return;
+		}
+		ItemStack stack = findArchangel(player);
+		if (stack.getItem() instanceof ArchangelSmite smite) {
+			smite.fireVolley(stack, player);
+		}
+	}
+
+	/**
 	 * 空手按 G：切換大天使的懲戒的 Active 模式。
 	 *
 	 * <p>直接呼叫 ProjectE 原本的 {@code changeMode}，所以音效、Active NBT 與
-	 * 兩個模式的切換都沿用原版邏輯。
+	 * 兩個模式的切換都沿用原版邏輯。是否要接手由 G 鍵的衝突檢查判斷，
+	 * 這裡不再檢查手持物品。
 	 */
 	public static void toggleArchangel(ServerPlayer player) {
-		if (!player.getMainHandItem().isEmpty()) {
+		if (player.isSpectator()) {
 			return;
 		}
 		ItemStack stack = findArchangel(player);
@@ -176,7 +196,7 @@ public final class CuriosCompat {
 	 * 大天使的懲戒：Active 模式每刻呼叫原版 {@code inventoryTick}。
 	 *
 	 * <p>{@code inventoryTick} 在 Active 為真時會呼叫原本的 {@code fireArrow}，
-	 * 因此持續發射與自動追蹤都沿用 ProjectE；空手右鍵的單發箭由
+	 * 因此持續發射與自動追蹤都沿用 ProjectE；右鍵回退的單發箭由
 	 * {@link #fireArchangel(ServerPlayer)} 另外處理。
 	 */
 	private static final class ArchangelSmiteCurio implements ICurioItem {

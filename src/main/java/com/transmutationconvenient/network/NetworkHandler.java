@@ -35,8 +35,7 @@ import java.util.function.Supplier;
  *   <li>{@link FillRequestPacket}：用 EMC 幫我填好合成材料（原有功能）。</li>
  *   <li>{@link CycleModePacket}：切換手上黑洞之桶的模式。</li>
  *   <li>{@link ExtractFluidPacket}：游標拿著空桶時，從流體槽抽一桶出來。</li>
- *   <li>{@link CurioUsePacket}：空手右鍵時，使用 Curios 槽裡的大天使的懲戒。</li>
- *   <li>{@link CurioModePacket}：空手按 G 時，切換 Curios 槽裡的大天使的懲戒模式。</li>
+ *   <li>{@link CurioActionPacket}：沒有其他東西響應時，由 Curios 槽裡的大天使的懲戒接手右鍵／左鍵／G。</li>
  * </ul>
  *
  * <p>服務端 → 客戶端：
@@ -48,7 +47,7 @@ import java.util.function.Supplier;
  */
 public final class NetworkHandler {
 
-	private static final String PROTOCOL = "5";
+	private static final String PROTOCOL = "7";
 
 	public static SimpleChannel CHANNEL;
 
@@ -70,10 +69,8 @@ public final class NetworkHandler {
 		CHANNEL.registerMessage(4, ProjectESimplificationPacket.class,
 				ProjectESimplificationPacket::encode, ProjectESimplificationPacket::decode,
 				ProjectESimplificationPacket::handle);
-		CHANNEL.registerMessage(5, CurioUsePacket.class,
-				CurioUsePacket::encode, CurioUsePacket::decode, CurioUsePacket::handle);
-		CHANNEL.registerMessage(6, CurioModePacket.class,
-				CurioModePacket::encode, CurioModePacket::decode, CurioModePacket::handle);
+		CHANNEL.registerMessage(5, CurioActionPacket.class,
+				CurioActionPacket::encode, CurioActionPacket::decode, CurioActionPacket::handle);
 		CHANNEL.registerMessage(7, StunPacket.class,
 				StunPacket::encode, StunPacket::decode, StunPacket::handle);
 		CHANNEL.registerMessage(8, DawnZonesPacket.class,
@@ -166,44 +163,35 @@ public final class NetworkHandler {
 		}
 	}
 
-	/** 客戶端 → 服務端：空手右鍵，使用 Curios 槽裡的大天使的懲戒。 */
-	public record CurioUsePacket() {
-
-		public void encode(FriendlyByteBuf buf) {
-		}
-
-		public static CurioUsePacket decode(FriendlyByteBuf buf) {
-			return new CurioUsePacket();
-		}
-
-		public void handle(Supplier<NetworkEvent.Context> ctx) {
-			NetworkEvent.Context context = ctx.get();
-			context.enqueueWork(() -> {
-				ServerPlayer player = context.getSender();
-				if (player != null) {
-					CurioActions.fireArchangel(player);
-				}
-			});
-			context.setPacketHandled(true);
-		}
+	/** Curios 接手的三種輸入。 */
+	public enum CurioAction {
+		RIGHT_CLICK_ARROW,
+		LEFT_CLICK_VOLLEY,
+		TOGGLE_MODE
 	}
 
-	/** 客戶端 → 服務端：空手按 G，切換 Curios 槽裡的大天使的懲戒模式。 */
-	public record CurioModePacket() {
+	/** 客戶端 → 服務端：沒有其他東西響應時，由 Curios 槽裡的大天使的懲戒接手。 */
+	public record CurioActionPacket(CurioAction action) {
 
 		public void encode(FriendlyByteBuf buf) {
+			buf.writeEnum(action);
 		}
 
-		public static CurioModePacket decode(FriendlyByteBuf buf) {
-			return new CurioModePacket();
+		public static CurioActionPacket decode(FriendlyByteBuf buf) {
+			return new CurioActionPacket(buf.readEnum(CurioAction.class));
 		}
 
 		public void handle(Supplier<NetworkEvent.Context> ctx) {
 			NetworkEvent.Context context = ctx.get();
 			context.enqueueWork(() -> {
 				ServerPlayer player = context.getSender();
-				if (player != null) {
-					CurioActions.toggleArchangel(player);
+				if (player == null) {
+					return;
+				}
+				switch (action) {
+					case RIGHT_CLICK_ARROW -> CurioActions.fireArchangel(player);
+					case LEFT_CLICK_VOLLEY -> CurioActions.fireArchangelVolley(player);
+					case TOGGLE_MODE -> CurioActions.toggleArchangel(player);
 				}
 			});
 			context.setPacketHandled(true);

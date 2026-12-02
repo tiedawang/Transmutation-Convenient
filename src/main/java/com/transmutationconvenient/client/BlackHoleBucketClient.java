@@ -24,7 +24,7 @@ public final class BlackHoleBucketClient {
 			GLFW.GLFW_KEY_ENTER,
 			"key.categories.transmutationconvenient");
 
-	/** 空手按 G：切換 Curios 槽裡大天使的懲戒的模式。 */
+	/** 沒有其他 G 鍵互動時，切換 Curios 槽裡大天使的懲戒的模式。 */
 	public static final KeyMapping CURIO_MODE = new KeyMapping(
 			"key.transmutationconvenient.curio_mode",
 			InputConstants.Type.KEYSYM,
@@ -32,6 +32,15 @@ public final class BlackHoleBucketClient {
 			"key.categories.transmutationconvenient");
 
 	private BlackHoleBucketClient() {
+	}
+
+	private static boolean hasOtherBinding(Minecraft minecraft) {
+		for (KeyMapping mapping : minecraft.options.keyMappings) {
+			if (mapping != CURIO_MODE && mapping.getKey().equals(CURIO_MODE.getKey())) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	@SubscribeEvent
@@ -53,11 +62,12 @@ public final class BlackHoleBucketClient {
 			if (minecraft.screen != null || minecraft.player == null) {
 				continue;
 			}
-			// 手上必須是空的；有物品時讓 ProjectE 原本的 G 鍵處理。
-			if (!minecraft.player.getMainHandItem().isEmpty()) {
+			// 沒有其他按鍵綁在同一個 G 鍵時，才由大天使的懲戒接手。
+			if (hasOtherBinding(minecraft)) {
 				continue;
 			}
-			NetworkHandler.CHANNEL.sendToServer(new NetworkHandler.CurioModePacket());
+			NetworkHandler.CHANNEL.sendToServer(
+					new NetworkHandler.CurioActionPacket(NetworkHandler.CurioAction.TOGGLE_MODE));
 		}
 	}
 }

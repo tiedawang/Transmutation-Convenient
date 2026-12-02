@@ -19,7 +19,9 @@
 		"EmbeddiumWorldSliceMixin",
 		"StunMouseMixin",
 		"DawnSkyClientLevelMixin",
-		"DawnSkyDimensionEffectsMixin"
+		"DawnSkyDimensionEffectsMixin",
+		"MinecraftInputMixin",
+		"ClientGameModeMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

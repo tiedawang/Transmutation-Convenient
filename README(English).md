@@ -1,6 +1,6 @@
-[中文版介紹文檔(中文版的介紹文檔只適用於本項目的 0.11.4版本)](./README.md)
+[中文版介紹文檔(中文版的介紹文檔只適用於本項目的 0.11.5版本)](./README.md)
 
-(This document applies to version 0.11.4)
+(This document applies to version 0.11.5)
 
 # Transmutation Convenient
 
@@ -54,6 +54,10 @@
 
 - Registered ProjectE's `Interdiction Torch` as a `charm` in the Curios API, so that when placed in the Curios API's `charm` slot, it can trigger all the functions it has when placed as a block, except for lighting.
 
+- When the vanilla hitbox display (F3+B) is enabled, the effective repulsion range of Interdiction Torch blocks is shown as a blue wireframe; if an Interdiction Torch is worn in the Curios API `charm` slot, the player-centered repulsion range is shown as well.
+
+- Added the `Combo Stone`, which can be worn as a Curios `necklace` or `charm`; it also works while in the hotbar or main/offhand. Player attacks inflict 3 seconds of `Curse of the Ancient Version`, removing the target's hurt cooldown; the target is also stunned for 0.2 seconds, during which it cannot move, attack, or turn its view (this is not a potion effect). Holding left-click while aiming at a non-block, non-air entity automatically repeats the left-click once per tick. It has no crafting recipe and drops exactly one item when a master-level villager is killed, unaffected by Looting; its EMC value is 16,000.
+
 - Allows players to combine ProjectE's `Philosopher's Stone` with certain items:
     > Combining it with `Silver Ingots` from Ice and Fire: Community Edition produces vanilla Minecraft `Iron Ingots`.
 
@@ -65,11 +69,6 @@
 
 - Added the `Potent Philosopher's Stone`. Combining it with an item yields that item's smelting result without consuming the `Potent Philosopher's Stone`; it also functions as flint and steel.
 
-- Added the `Combo Stone` (formerly `1.7. Stone`), which can be worn as a Curios `necklace` or `charm`; it also works while placed in the hotbar or in the main/offhand. When the player attacks a mob or player, it applies 3 seconds of the `Curse of the Ancient Version`, causing the target to lose its hurt cooldown, and applies a brief `Stun` (0.2 seconds; this is not a potion effect); creatures and players affected by `Stun` cannot move, turn their view, or attack. Holding the left mouse button while aiming at a non-block, non-air entity is treated as continuously pressing the left mouse button.
-    > The `Combo Stone` cannot be crafted and can only drop from a `Villager` with the `Master` profession level; its EMC value is 16,000.
-
-- Using `F3+B` to enable hitbox display lets the player see the repulsion range of ProjectE's `Interdiction Torch` block as a blue wireframe; wearing the `Interdiction Torch` in the Curios API `charm` slot shows the same wireframe around the player.
-
 - Added the `Dawn Machine` block. Once placed, it fully lights a large area centered on it, and makes the color of the sky observed by players inside the area turn `daytime`; the `Dawn Machine` is crafted from `Red Matter` from ProjectE and `Glowstone` from vanilla Minecraft.
 
 ### Issues found and fixed:
@@ -80,7 +79,7 @@
 
 - Fixed the issues where `players could sometimes drag items into the Black Hole Bucket with the mouse, but sometimes could not` and `right-clicking an item in the Black Hole Bucket would take out only one item instead of 50%`.
 
-- Fixed an issue where the `Combo Stone` caused severe instability in the player's attack hit rate.
+- Fixed an issue where ProjectE's `Archangel's Smite`, when placed in the Curios API `ring` slot, `right-clicking did not fire arrows` & `left-clicking did not fire arrows` & `pressing the G key did not trigger the ring's mode switch`.
 
 ---
 
@@ -95,7 +94,7 @@ This is also the origin of the name `Transmutation Convenient`; I hope every pla
 ---
 
 # Contact:
-- bilibili:  `@QuickTimePlayer` (The old name `@鐵墓-鐵大王` is no longer applicable)
+- bilibili: `@鐵墓-鐵大王`
 - QQ: `3178802625`
 
 **You are welcome to report issues, but please do not expect me to fix them quickly.**
