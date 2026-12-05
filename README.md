@@ -1,18 +1,18 @@
-[Introduction in English version(The English version of the documentation applies only to version 0.11.5)](./README(English).md)
+[Introduction in English version(The English version of the documentation applies only to version 1.0.0)](./README(English).md)
 
-(本文檔目前僅適用本項目的 0.11.5 版本)
+(本文檔目前僅適用本項目的 1.0.0 版本)
 
-# Transmutation Convenient - 便捷转化
+# TransmutationConvenient - 便捷转化
 
-## 本Mod為《ProjectE》的附屬Mod，致力於提高其與其他Mod的可交互性、降低繁複操作
+## 本模組為《ProjectE》的附屬模組，致力於提高其與其他模組的可交互性、降低繁複操作
 
 *目前僅支持 Forge + 1.20.1 的《Minecraft》版本*
 
-### 必要的前置Mod，缺失可能導致遊戲無法啟動：
+### 必要的前置模組，缺失可能導致遊戲無法啟動：
 - 《Just Enough Items》
 - 《ProjectE》
 
-### 非必要的前置Mod，缺失可能導致部分內容缺失：
+### 非必要的前置模組，缺失可能導致部分內容缺失：
 - 《Re:Avaritia》
 - 《Colytra》
 - 《Ice And Fire Community Edition》
@@ -83,12 +83,50 @@
 
 ---
 
+## 經結構改革後，當前的項目狀態：
+
+經過一次結構改革後，現在本項目進行了特殊的模塊化處理
+他變成了樹狀的，由 `Root` 和 `Branch` 構成，其中 `Root` 不為遊戲添加任何修改； `Branch` 則根據針對哪一個模組而分，他們實現真正的功能
+
+從設計預期上來說，玩家應可以自由增減 `Branch` ，但為了不引起錯誤，當你嘗試增減 `Branch` 時，請參照模組包內的 `BranchModificationGuide.txt` 進行
+
+###  `Branch` 的命名規範：
+- 名稱應根據每一個他針對的模組的縮寫而命名
+- 使用 `branch` 結尾
+- 縮寫應始終保持完全，例如應把《Ice And Fire Community Edition》縮寫為 `IAFCE` 而非其他
+- 即使只針對一個模組，也應縮寫
+- 針對多個模組的 `Branch` ，名字中的模組的名字縮寫，應該使用 `and` 進行連接；但不應該使用 `and` 連接模組的名字的縮寫與 `branch` 
+
+### 以縮進體現結構的樹狀圖如下：
+
+```
+"Root" 他用於掃描 Branch 們的中繼資料 & 確認 Forge 是否真的載入了 Branch 們
+
+    "PEandCbranch" 他用於處理《ProjectE》相關的功能，包括：精簡模式；自動學習；鞘翅 EMC 固定；與《Colytra》兼容
+
+    "JEIandPEbranch" 他用於處理《Just Enough Items》與《ProjectE》相關的功能，包括：自動購買合成材料
+
+    "PEandIAFCEbranch" 他用於處理《Ice And Fire Community Edition》與《ProjectE》相關的功能，包括：群體傷害對龍的判定修訂
+
+    "PEandCAbranch" 他用於處理《ProjectE》與《Curios API》相關的功能，包括：將部分物品註冊為飾品
+
+    "PEandRAbranch" 他用於處理《ProjectE》與《Re:Avaritia》相關的功能，包括：讓 終焉鍛造 可以被《ProjectE》解析
+
+    "PEandPEIandIAFCEbranch" 他用於處理《ProjectE Integration》與《Ice And Fire Community Edition》與《ProjectE》相關的功能，包括：龍息鍛爐的配方映射；攔截舊龍爐的錯誤
+
+    "IAFCEbranch" 他用於處理《Ice And Fire Community Edition》相關的功能，包括：脫離龍時的一次摔落傷害免疫
+
+    "TCaddbranch" 他用於處理《TransmutationConvenient》為遊戲添加的內容，包括：EMC 管道；自動販賣機；黑洞之桶；烈性賢者之石；連擊石；黎明機器；賢者之石配方
+```
+
+---
+
 ## 開發背景：
 本人長期受《Re:Avaritia》過於繁複且多樣化的合成材料所困擾，因多次陷入 `從轉化桌中尋找對應材料 → 發現仍然需要其他材料 → 繼續尋找` 的怪圈，故以為《Just Enough Items》添加的自動從 EMC 賬戶中購買並填入功能為起點，經多次迭代，成為目前的該模組
 
 **每一個功能都來自於作者本人，在遊玩時經歷的某個具體困擾**
 
-這也是 `Transmutation Convenient` 這個名字的起源，希望能讓每一個玩家體會到本人渴望的**便利**
+這也是 `TransmutationConvenient` 這個名字的起源，希望能讓每一個玩家體會到本人渴望的**便利**
 
 ---
 

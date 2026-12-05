@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.transmutationconvenient.branch.peandcabranch.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "peandcabranch.refmap.json",
+  "plugin": "com.transmutationconvenient.branch.peandcabranch.mixin.PEandCAbranchMixinPlugin",
+  "mixins": [
+    "ArchangelSmiteInvoker"
+  ],
+  "client": [
+    "ClientGameModeMixin",
+    "MinecraftInputMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

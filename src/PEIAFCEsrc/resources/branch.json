@@ -1,0 +1,16 @@
+{
+  "spec": 1,
+  "id": "peandiafcebranch",
+  "name": "PEandIAFCEbranch",
+  "version": "${branch_version}",
+  "entrypoint": "com.transmutationconvenient.branch.peandiafcebranch.PEandIAFCEbranchMod",
+  "side": "BOTH",
+  "resources": true,
+  "requires": {
+    "transmutationconvenient": "${root_version_range}",
+    "projecte": "[1.0.1,)",
+    "iceandfire": "[0,)"
+  },
+  "optional": {},
+  "mixins": []
+}

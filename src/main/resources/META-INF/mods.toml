@@ -9,6 +9,8 @@ displayName="${mod_name}"
 authors="${mod_authors}"
 description='''${mod_description}'''
 
+# Root 只依賴 Forge 與 Minecraft。
+# ProjectE、JEI、Curios 等依賴全部由 Branch 自己宣告；Root 不因缺少它們而啟動失敗。
 [[dependencies.${mod_id}]]
     modId="forge"
     mandatory=true
@@ -20,33 +22,5 @@ description='''${mod_description}'''
     modId="minecraft"
     mandatory=true
     versionRange="${minecraft_version_range}"
-    ordering="NONE"
-    side="BOTH"
-
-[[dependencies.${mod_id}]]
-    modId="jei"
-    mandatory=true
-    versionRange="[0,)"
-    ordering="NONE"
-    side="BOTH"
-
-[[dependencies.${mod_id}]]
-    modId="projecte"
-    mandatory=true
-    versionRange="[0,)"
-    ordering="NONE"
-    side="BOTH"
-
-[[dependencies.${mod_id}]]
-    modId="avaritia"
-    mandatory=false
-    versionRange="[0,)"
-    ordering="NONE"
-    side="BOTH"
-
-[[dependencies.${mod_id}]]
-    modId="curios"
-    mandatory=false
-    versionRange="[5,)"
     ordering="NONE"
     side="BOTH"

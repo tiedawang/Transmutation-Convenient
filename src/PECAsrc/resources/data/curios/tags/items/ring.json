@@ -1,0 +1,13 @@
+{
+	"replace": false,
+	"values": [
+		{
+			"id": "projecte:harvest_goddess_band",
+			"required": false
+		},
+		{
+			"id": "projecte:archangel_smite",
+			"required": false
+		}
+	]
+}

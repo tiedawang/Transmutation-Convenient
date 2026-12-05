@@ -1,0 +1,15 @@
+{
+  "spec": 1,
+  "id": "peandcbranch",
+  "name": "PEandCbranch",
+  "version": "${branch_version}",
+  "entrypoint": "com.transmutationconvenient.branch.peandcbranch.PEandCbranchMod",
+  "side": "BOTH",
+  "resources": true,
+  "requires": {
+    "transmutationconvenient": "${root_version_range}",
+    "projecte": "[1.0.1,)"
+  },
+  "optional": {},
+  "mixins": []
+}

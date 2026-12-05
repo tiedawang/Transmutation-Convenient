@@ -1,6 +1,6 @@
-[中文版介紹文檔(中文版的介紹文檔只適用於本項目的 0.11.5版本)](./README.md)
+[中文版介紹文檔(中文版的介紹文檔只適用於本項目的 1.0.0版本)](./README.md)
 
-(This document applies to version 0.11.5)
+(This document applies to version 1.0.0)
 
 # Transmutation Convenient
 
@@ -80,6 +80,44 @@
 - Fixed the issues where `players could sometimes drag items into the Black Hole Bucket with the mouse, but sometimes could not` and `right-clicking an item in the Black Hole Bucket would take out only one item instead of 50%`.
 
 - Fixed an issue where ProjectE's `Archangel's Smite`, when placed in the Curios API `ring` slot, `right-clicking did not fire arrows` & `left-clicking did not fire arrows` & `pressing the G key did not trigger the ring's mode switch`.
+
+---
+
+## Current project status after the structural reform:
+
+After a structural reform, the project has undergone special modularization.
+It has become tree-shaped, consisting of `Root` and `Branch`, where `Root` does not add any modifications to the game; each `Branch` is divided according to which mod it targets, and they implement the actual features.
+
+From the design intent, players should be able to freely add or remove Branches, but to avoid errors, when you try to add or remove a `Branch`, please follow `BranchModificationGuide.txt` inside the modpack.
+
+### Branch naming rules:
+- The name should be based on the abbreviation of each mod it targets.
+- The name ends with `branch`.
+- Abbreviations should always remain complete; for example, Ice And Fire Community Edition should be abbreviated as `IAFCE` rather than anything else.
+- Even if it targets only one mod, it should still be abbreviated.
+- For a `Branch` targeting multiple mods, the mod name abbreviations in the name should be connected with `and`; but `and` should not be used to connect the mod name abbreviations and `branch`.
+
+### The tree diagram showing the structure through indentation is as follows:
+
+```
+"Root" is used to scan the metadata of Branches & confirm whether Forge has actually loaded the Branches
+
+    "PEandCbranch" is used to handle features related to ProjectE, including: simplification mode; automatic learning; elytra EMC assignment; compatibility with Colytra
+
+    "JEIandPEbranch" is used to handle features related to Just Enough Items and ProjectE, including: automatic purchase of crafting materials
+
+    "PEandIAFCEbranch" is used to handle features related to Ice And Fire Community Edition and ProjectE, including: revised dragon targeting for area-of-effect damage
+
+    "PEandCAbranch" is used to handle features related to ProjectE and Curios API, including: registering some items as trinkets
+
+    "PEandRAbranch" is used to handle features related to ProjectE and Re:Avaritia, including: allowing the Extreme Smithing Table to be parsed by ProjectE
+
+    "PEandPEIandIAFCEbranch" is used to handle features related to ProjectE Integration, Ice And Fire Community Edition and ProjectE, including: recipe mapping for the Dragon Forge; intercepting errors from the old Dragon Forge
+
+    "IAFCEbranch" is used to handle features related to Ice And Fire Community Edition, including: one-time fall damage immunity when dismounting a dragon
+
+    "TCaddbranch" is used to handle the content added to the game by TransmutationConvenient, including: EMC pipe; auto vending machine; black hole bucket; potent philosopher's stone; combo stone; dawn machine; philosopher's stone recipes
+```
 
 ---
 

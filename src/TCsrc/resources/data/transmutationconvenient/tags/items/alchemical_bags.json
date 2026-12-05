@@ -1,0 +1,69 @@
+{
+	"replace": false,
+	"values": [
+		{
+			"id": "projecte:white_alchemical_bag",
+			"required": false
+		},
+		{
+			"id": "projecte:orange_alchemical_bag",
+			"required": false
+		},
+		{
+			"id": "projecte:magenta_alchemical_bag",
+			"required": false
+		},
+		{
+			"id": "projecte:light_blue_alchemical_bag",
+			"required": false
+		},
+		{
+			"id": "projecte:yellow_alchemical_bag",
+			"required": false
+		},
+		{
+			"id": "projecte:lime_alchemical_bag",
+			"required": false
+		},
+		{
+			"id": "projecte:pink_alchemical_bag",
+			"required": false
+		},
+		{
+			"id": "projecte:gray_alchemical_bag",
+			"required": false
+		},
+		{
+			"id": "projecte:light_gray_alchemical_bag",
+			"required": false
+		},
+		{
+			"id": "projecte:cyan_alchemical_bag",
+			"required": false
+		},
+		{
+			"id": "projecte:purple_alchemical_bag",
+			"required": false
+		},
+		{
+			"id": "projecte:blue_alchemical_bag",
+			"required": false
+		},
+		{
+			"id": "projecte:brown_alchemical_bag",
+			"required": false
+		},
+		{
+			"id": "projecte:green_alchemical_bag",
+			"required": false
+		},
+		{
+			"id": "projecte:red_alchemical_bag",
+			"required": false
+		},
+		{
+			"id": "projecte:black_alchemical_bag",
+			"required": false
+		}
+	]
+}

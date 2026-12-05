@@ -1,0 +1,16 @@
+{
+  "spec": 1,
+  "id": "peandcabranch",
+  "name": "PEandCAbranch",
+  "version": "${branch_version}",
+  "entrypoint": "com.transmutationconvenient.branch.peandcabranch.PEandCAbranchMod",
+  "side": "BOTH",
+  "resources": true,
+  "requires": {
+    "transmutationconvenient": "${root_version_range}",
+    "projecte": "[1.0.1,)",
+    "curios": "[5,)"
+  },
+  "optional": {},
+  "mixins": []
+}

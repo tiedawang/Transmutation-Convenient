@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.transmutationconvenient.branch.peandcbranch.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "peandcbranch.refmap.json",
+  "plugin": "com.transmutationconvenient.branch.peandcbranch.mixin.PEandCbranchMixinPlugin",
+  "mixins": [
+    "NBTManagerMixin",
+    "RepairTalismanMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

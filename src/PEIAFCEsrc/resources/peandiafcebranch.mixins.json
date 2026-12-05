@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.transmutationconvenient.branch.peandiafcebranch.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "peandiafcebranch.refmap.json",
+  "plugin": "com.transmutationconvenient.branch.peandiafcebranch.mixin.PEandIAFCEbranchMixinPlugin",
+  "mixins": [
+    "ProjectEHostileAoeMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

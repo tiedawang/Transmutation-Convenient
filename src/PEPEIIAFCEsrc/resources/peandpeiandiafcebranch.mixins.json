@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.transmutationconvenient.branch.peandpeiandiafcebranch.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "peandpeiandiafcebranch.refmap.json",
+  "plugin": "com.transmutationconvenient.branch.peandpeiandiafcebranch.mixin.PEandPEIandIAFCEbranchMixinPlugin",
+  "mixins": [
+    "CraftingMapperGuardMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "spec": 1,
+  "id": "iafcebranch",
+  "name": "IAFCEbranch",
+  "version": "${branch_version}",
+  "entrypoint": "com.transmutationconvenient.branch.iafcebranch.IAFCEbranchMod",
+  "side": "BOTH",
+  "resources": true,
+  "requires": {
+    "transmutationconvenient": "${root_version_range}",
+    "iceandfire": "[0,)"
+  },
+  "optional": {},
+  "mixins": []
+}

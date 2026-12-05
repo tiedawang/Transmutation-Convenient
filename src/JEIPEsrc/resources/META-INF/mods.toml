@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="transmutationconvenient_${branch_id}"
+version="${branch_version}"
+displayName="${branch_name}"
+authors="${mod_authors}"
+description='''便捷轉化的 ${branch_name} 樹枝。必須由 Root 載入；單獨放進 mods/ 會拒絕啟動。'''
+
+[[dependencies.transmutationconvenient_${branch_id}]]
+    modId="forge"
+    mandatory=true
+    versionRange="${forge_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.transmutationconvenient_${branch_id}]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.transmutationconvenient_${branch_id}]]
+    modId="transmutationconvenient"
+    mandatory=true
+    versionRange="${root_version_range}"
+    ordering="AFTER"
+    side="BOTH"

@@ -1,0 +1,33 @@
+{
+	"type": "forge:conditional",
+	"recipes": [
+		{
+			"conditions": [
+				{
+					"type": "forge:mod_loaded",
+					"modid": "projecte"
+				}
+			],
+			"recipe": {
+				"type": "minecraft:crafting_shaped",
+				"category": "misc",
+				"pattern": [
+					"GGG",
+					"GRG",
+					"GGG"
+				],
+				"key": {
+					"G": {
+						"item": "minecraft:glowstone"
+					},
+					"R": {
+						"item": "projecte:red_matter"
+					}
+				},
+				"result": {
+					"item": "transmutationconvenient:dawn_machine"
+				}
+			}
+		}
+	]
+}

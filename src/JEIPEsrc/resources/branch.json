@@ -1,0 +1,18 @@
+{
+  "spec": 1,
+  "id": "jeiandpebranch",
+  "name": "JEIandPEbranch",
+  "version": "${branch_version}",
+  "entrypoint": "com.transmutationconvenient.branch.jeiandpebranch.JEIandPEbranchMod",
+  "side": "BOTH",
+  "resources": true,
+  "requires": {
+    "transmutationconvenient": "${root_version_range}",
+    "jei": "[15,)",
+    "projecte": "[1.0.1,)"
+  },
+  "optional": {
+    "avaritia": "[1.4,)"
+  },
+  "mixins": []
+}

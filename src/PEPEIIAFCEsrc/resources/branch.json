@@ -1,0 +1,17 @@
+{
+  "spec": 1,
+  "id": "peandpeiandiafcebranch",
+  "name": "PEandPEIandIAFCEbranch",
+  "version": "${branch_version}",
+  "entrypoint": "com.transmutationconvenient.branch.peandpeiandiafcebranch.PEandPEIandIAFCEbranchMod",
+  "side": "BOTH",
+  "resources": true,
+  "requires": {
+    "transmutationconvenient": "${root_version_range}",
+    "projecte": "[1.0.1,)",
+    "projecteintegration": "[7.2.5,)",
+    "iceandfire": "[0,)"
+  },
+  "optional": {},
+  "mixins": []
+}

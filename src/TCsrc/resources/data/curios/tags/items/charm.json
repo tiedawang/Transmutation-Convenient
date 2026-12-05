@@ -1,0 +1,13 @@
+{
+	"replace": false,
+	"values": [
+		{
+			"id": "projecte:interdiction_torch",
+			"required": false
+		},
+		{
+			"id": "transmutationconvenient:one_seven_stone",
+			"required": false
+		}
+	]
+}

@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "description": "${branch_name} resources",
+    "pack_format": 15
+  }
+}

@@ -1,0 +1,133 @@
+便捷轉化 — Branch 修改指南
+Transmutation Convenient — Branch Modification Guide
+Root 版本 / Root version: 1.0.0
+Branch 版本 / Branch version: 0.1.0
+指南版本 / Guide version: 2
+================================================================================
+【中文版本】
+操作前準備：
+找到主檔案 transmutationconvenient-1.0.0-all.jar 並將其備份。
+準備任意解壓縮軟體（最佳選擇一定是系統自帶軟體，但若你實在叛逆，則本人推薦 7-Zip ）以及文字編輯器（最佳選擇一定是系統自帶軟體，但若你實在叛逆，則本人推薦 VS Code ）。
+
+一、移除你不需要或不想要的 Branch ：
+ * 使用解壓縮軟體打開 transmutationconvenient-1.0.0-all.jar。
+ * 進入 META-INF/jarjar/ 目錄，刪除你不需要或不想要的 Branch JAR 檔案。
+ * 在同一個目錄下找到 metadata.json 並使用文字編輯器編輯他。
+ * 在 jars 列表中，找到你剛才刪除的那個 JAR 對應的被大括號包裹的內容，並刪除。
+ * 檢查格式：確保刪除後所有大括號依然閉合，且最後一項之後沒有多餘的逗號。
+ * 儲存 metadata.json 並更新回壓縮檔中。
+注意：如果你刪除了 JAR 檔案就一定要刪除 metadata.json 裡的對應條目，否則將無法在裝載該mod時啟動遊戲。如果你只想保留 Root 而不希望任何擴充內容存在，就需要將目錄下所有的 Branch JAR 檔案連同 metadata.json 檔案中的條目清空。
+
+二、加入你需要或想要的 Branch ：
+ * 確認你要加入的 Branch JAR 為編譯過後的發行版（一個核心特徵是檔案名不含 -dev），且內部 META-INF/mods.toml 元數據文檔已設定強制依賴主程式（例如 modId="transmutationconvenient"，mandatory=true ），並建議包含 branch.json。
+ * 使用解壓縮軟體打開主檔案，將該 Branch JAR 移動或剪切至 META-INF/jarjar/ 目錄。
+ * 打開 META-INF/jarjar/metadata.json，在 jars 列表中新增設定物件條目。
+ * 請依照下方格式填寫，並確保路徑、檔名與版本號完全相符：
+   {
+   "identifier": {
+   "group": "com.transmutationconvenient.branch",
+   "artifact": "<請將這個替換為你將要加入的 Branch 文件的名稱>"
+   },
+   "version": {
+   "range": "[0.1.0]",
+   "artifactVersion": "[0.1.0]"
+   },
+   "path": "META-INF/jarjar/<請將這個替換為你將要加入的 Branch 文件的名稱>",
+   "isObfuscated": true
+   }
+填寫完成之後請據此檢查：
+ * group 保持 com.transmutationconvenient.branch 不變。
+ * artifact 填入該 Branch 的名稱。
+ * range 與 artifactVersion 填入實際版本號，並使用中括號包起來，請不要忘記修改舊版本號。
+ * path 與你想要放入的 JAR 檔案的檔案路徑與名稱完全相符。
+ * isObfuscated 保持為 true。
+ * 檢查 JSON 語法無誤後儲存，將其重新壓縮為 .jar 檔案，然後用其替換掉你的遊戲實例的 mods 資料夾內的舊模組檔案。
+
+三、使用指令列快速修改（選用）
+如果你習慣用終端機操作，請參考以下流程（請自行替換檔案路徑與名稱）：
+# 將原檔案備份
+cp transmutationconvenient-1.0.0-all.jar transmutationconvenient-1.0.0-all.jar.bak
+# 將原檔案解壓縮到你心儀的資料夾
+mkdir root-work && cd root-work
+unzip -q ../transmutationconvenient-1.0.0-all.jar
+# 刪除你需要刪除或想要刪除的 JAR 檔案（如果你想新增，則需要將新 JAR 檔案複製進 META-INF/jarjar/ 路徑）
+rm META-INF/jarjar/PEandCbranch-0.1.0.jar
+# 然後使用編輯器修改 META-INF/jarjar/metadata.json 檔案，增減對應的條目
+# 將其重新壓縮為新檔案
+zip -qr ../transmutationconvenient-1.0.0-all-new.jar .
+# 最後將新 JAR 放入 mods 資料夾，並移除舊檔避免衝突
+
+四、現有 Branch 的作用
+你可以據此決定你是否要刪除某個 Branch ：
+PEandCbranch-0.1.0.jar              對應 ProjectE
+JEIandPEbranch-0.1.0.jar             對應 JEI + ProjectE
+PEandIAFCEbranch-0.1.0.jar          對應 ProjectE + Ice and Fire（含社區版）
+PEandCAbranch-0.1.0.jar             對應 ProjectE + Curios
+PEandRAbranch-0.1.0.jar              對應 ProjectE + Re:Avaritia
+PEandPEIandIAFCEbranch-0.1.0.jar      對應 ProjectE + ProjectE Integration + Ice and Fire CE
+IAFCEbranch-0.1.0.jar           對應 Ice and Fire（含社區版）
+TCaddbranch-0.1.0.jar               對應 便捷轉化模組本身的附加內容
+================================================================================
+【English Version】
+Preparation before operation:
+Find the main file transmutationconvenient-1.0.0-all.jar and back it up.
+Prepare any decompression software (the best choice is definitely the built-in software of the system, but if you are really rebellious, then I personally recommend 7-Zip) as well as a text editor (the best choice is definitely the built-in software of the system, but if you are really rebellious, then I personally recommend VS Code).
+
+1. Remove the Branches you do not need or do not want:
+ * Open transmutationconvenient-1.0.0-all.jar with the decompression software.
+ * Enter the META-INF/jarjar/ directory and delete the Branch JAR files you do not need or do not want.
+ * In the same directory, find metadata.json and edit it with the text editor.
+ * In the jars list, find the brace-enclosed content corresponding to the JAR you just deleted, and delete it.
+ * Check the format: make sure that after deletion all braces are still closed, and that there is no extra comma after the last item.
+ * Save metadata.json and update it back into the archive.
+Note: If you delete a JAR file, you must delete the corresponding entry in metadata.json, otherwise the game will fail to start when this mod is loaded. If you only want to keep Root and do not want any expansion content to exist, you need to clear all the Branch JAR files under the directory together with the entries in the metadata.json file.
+
+2. Add the Branches you need or want:
+ * Confirm that the Branch JAR you want to add is a compiled release version (one core characteristic is that the file name does not contain -dev), and that the internal META-INF/mods.toml metadata document has already set a mandatory dependency on the main program (for example, modId="transmutationconvenient", mandatory=true), and it is recommended to include branch.json.
+ * Use the decompression software to open the main file, and move or cut that Branch JAR into the META-INF/jarjar/ directory.
+ * Open META-INF/jarjar/metadata.json and add a configuration object entry to the jars list.
+ * Please fill it in according to the format below, and make sure the path, file name, and version number match exactly:
+   {
+   "identifier": {
+   "group": "com.transmutationconvenient.branch",
+   "artifact": "<please replace this with the name of the Branch file you are going to add>"
+   },
+   "version": {
+   "range": "[0.1.0]",
+   "artifactVersion": "[0.1.0]"
+   },
+   "path": "META-INF/jarjar/<please replace this with the name of the Branch file you are going to add>",
+   "isObfuscated": true
+   }
+After you finish filling it in, please check according to the following:
+ * Keep group unchanged as com.transmutationconvenient.branch.
+ * Fill in artifact with the name of that Branch.
+ * Fill range and artifactVersion with the actual version number, and wrap them in square brackets; please do not forget to change the old version number.
+ * path exactly matches the file path and name of the JAR file you want to put in.
+ * Keep isObfuscated as true.
+ * After checking that the JSON syntax is correct, save it, recompress it into a .jar file, and then use it to replace the old mod file in the mods folder of your game instance.
+
+3. Quickly modify using the command line (optional)
+If you are used to operating with the terminal, please refer to the following process (please replace the file paths and names yourself):
+# Back up the original file
+cp transmutationconvenient-1.0.0-all.jar transmutationconvenient-1.0.0-all.jar.bak
+# Extract the original file to a folder you like
+mkdir root-work && cd root-work
+unzip -q ../transmutationconvenient-1.0.0-all.jar
+# Delete the JAR files you need to delete or want to delete (if you want to add, then you need to copy the new JAR file into the META-INF/jarjar/ path)
+rm META-INF/jarjar/PEandCbranch-0.1.0.jar
+# Then use an editor to modify the META-INF/jarjar/metadata.json file, adding or removing the corresponding entries
+# Recompress it into a new file
+zip -qr ../transmutationconvenient-1.0.0-all-new.jar .
+# Finally, put the new JAR into the mods folder, and remove the old file to avoid conflicts
+
+4. The roles of the existing Branches
+You can use this to decide whether you want to delete a certain Branch:
+PEandCbranch-0.1.0.jar              corresponds to ProjectE
+JEIandPEbranch-0.1.0.jar             corresponds to JEI + ProjectE
+PEandIAFCEbranch-0.1.0.jar          corresponds to ProjectE + Ice and Fire (including Community Edition)
+PEandCAbranch-0.1.0.jar             corresponds to ProjectE + Curios
+PEandRAbranch-0.1.0.jar              corresponds to ProjectE + Re:Avaritia
+PEandPEIandIAFCEbranch-0.1.0.jar      corresponds to ProjectE + ProjectE Integration + Ice and Fire CE
+IAFCEbranch-0.1.0.jar           corresponds to Ice and Fire (including Community Edition)
+TCaddbranch-0.1.0.jar               corresponds to the additional content of the Transmutation Convenient mod itself

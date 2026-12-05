@@ -1,0 +1,9 @@
+{
+	"replace": false,
+	"values": [
+		{
+			"id": "transmutationconvenient:dawn_machine",
+			"required": false
+		}
+	]
+}

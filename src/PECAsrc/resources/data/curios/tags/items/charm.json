@@ -1,0 +1,9 @@
+{
+	"replace": false,
+	"values": [
+		{
+			"id": "projecte:interdiction_torch",
+			"required": false
+		}
+	]
+}

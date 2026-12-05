@@ -1,0 +1,9 @@
+{
+	"replace": false,
+	"values": [
+		{
+			"id": "transmutationconvenient:auto_vending_machine",
+			"required": false
+		}
+	]
+}
