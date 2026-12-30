@@ -4,8 +4,6 @@ import com.transmutationconvenient.client.TCaddbranchClient;
 import com.transmutationconvenient.item.OneSevenStoneEvents;
 import com.transmutationconvenient.machine.DawnZoneManager;
 import com.transmutationconvenient.network.NetworkHandler;
-import com.transmutationconvenient.pipe.EmcNetworkManager;
-import com.transmutationconvenient.registry.ModBlockEntities;
 import com.transmutationconvenient.registry.ModBlocks;
 import com.transmutationconvenient.registry.ModEffects;
 import com.transmutationconvenient.registry.ModItems;
@@ -24,8 +22,10 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 /**
  * TCaddbranch 的 Forge 巢狀模組入口。
  *
- * <p>這是我們自己的內容（機器、管道、黑洞之桶、烈性賢者之石、連擊石、黎明機器）的
- * 載入器。ProjectE 是必要依賴；Curios、Re:Avaritia、Embeddium 是選填。
+ * <p>這是我們自己的內容（黑洞之桶、烈性賢者之石、連擊石、黎明機器，以及
+ * ProjectE 存在時的 EMC 管道、自動販賣機）的載入器。所有第三方模組都是
+ * 選填依賴：沒有 ProjectE 時，只停用需要它的內容；Curios、Re:Avaritia、
+ * Embeddium 仍然各自在存在時才啟用對應相容。
  */
 @Mod(TCaddbranch.MOD_ID)
 public final class TCaddbranchMod {
@@ -35,25 +35,18 @@ public final class TCaddbranchMod {
 			TCaddbranch.LOGGER.error("[{}] 找不到 Root；Branch 不得單獨使用。", TCaddbranch.MOD_ID);
 			return;
 		}
-		if (!ModList.get().isLoaded("projecte")) {
-			TCaddbranch.LOGGER.info("[{}] 跳過：缺少必要模組 {}。", TCaddbranch.MOD_ID, "projecte");
-			return;
-		}
+		boolean hasProjectE = ModList.get().isLoaded("projecte");
 
 		IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
-		// 註冊順序不可調換：方塊 → 方塊實體 → 物品（物品要為方塊建立 BlockItem）。
+		// 註冊順序：方塊 → 物品。需要 ProjectE 的方塊／物品由 ProjectE 相容層另外註冊。
 		ModBlocks.register(modEventBus);
-		ModBlockEntities.register(modEventBus);
 		ModItems.register(modEventBus);
 		ModEffects.register(modEventBus);
 		ModMenus.register(modEventBus);
 		ModRecipes.register(modEventBus);
 
-		MinecraftForge.EVENT_BUS.addListener(EmcNetworkManager::onLevelTick);
-		MinecraftForge.EVENT_BUS.addListener(EmcNetworkManager::onChunkLoad);
-		MinecraftForge.EVENT_BUS.addListener(EmcNetworkManager::onLevelUnload);
-
+		// 以下功能不需要 ProjectE：黎明機器、連擊石與黑洞之桶。
 		MinecraftForge.EVENT_BUS.addListener(DawnZoneManager::onPlayerLoggedIn);
 		MinecraftForge.EVENT_BUS.addListener(DawnZoneManager::onPlayerChangedDimension);
 		MinecraftForge.EVENT_BUS.addListener(DawnZoneManager::onPlayerRespawn);
@@ -69,22 +62,33 @@ public final class TCaddbranchMod {
 		MinecraftForge.EVENT_BUS.addListener(OneSevenStoneEvents::onLivingDrops);
 		MinecraftForge.EVENT_BUS.addListener(OneSevenStoneEvents::onPotionColor);
 
+		if (hasProjectE) {
+			// 這個類別直接引用 ProjectE 型別，所以必須在 if 裡面才呼叫。
+			TCaddbranchProjectE.registerContent(modEventBus);
+		}
+
 		modEventBus.addListener(this::commonSetup);
 		DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
 				() -> () -> TCaddbranchClient.register(modEventBus));
 
-		TCaddbranch.LOGGER.info("[{}] Forge Branch 已載入：EMC 管道、自動販賣機、黑洞之桶、"
-				+ "烈性賢者之石、連擊石、黎明機器與相關配方。", TCaddbranch.MOD_ID);
+		if (hasProjectE) {
+			TCaddbranch.LOGGER.info("[{}] Forge Branch 已載入：黑洞之桶、烈性賢者之石、連擊石、"
+					+ "黎明機器；ProjectE 相容內容（EMC 管道、自動販賣機）已啟用。", TCaddbranch.MOD_ID);
+		} else {
+			TCaddbranch.LOGGER.info("[{}] Forge Branch 已載入（沒有 ProjectE）：黑洞之桶、烈性賢者之石、"
+					+ "連擊石、黎明機器；EMC 管道、自動販賣機與需要 ProjectE 的配方停用。", TCaddbranch.MOD_ID);
+		}
 	}
 
 	private void commonSetup(FMLCommonSetupEvent event) {
 		event.enqueueWork(() -> {
 			NetworkHandler.register();
-			TCaddbranchProjectE.registerOneSevenStoneEmc();
+			if (ModList.get().isLoaded("projecte")) {
+				TCaddbranchProjectE.registerOneSevenStoneEmc();
+			}
 			registerCuriosIfPresent();
 		});
 	}
-
 
 	/** 有 Curios 時才載入 Curios 兼容類別；用反射避免缺少 Curios 時提前載入。 */
 	private static void registerCuriosIfPresent() {

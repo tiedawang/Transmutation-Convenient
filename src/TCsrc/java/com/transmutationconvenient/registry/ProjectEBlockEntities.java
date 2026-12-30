@@ -9,8 +9,8 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-/** 方塊實體類型註冊。 */
-public final class ModBlockEntities {
+/** 只在 ProjectE 存在時註冊的方塊實體類型。 */
+public final class ProjectEBlockEntities {
 
 	public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
 			DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, TCaddbranch.CONTENT_NAMESPACE);
@@ -18,14 +18,14 @@ public final class ModBlockEntities {
 	public static final RegistryObject<BlockEntityType<EmcPipeBlockEntity>> EMC_PIPE =
 			BLOCK_ENTITIES.register("emc_pipe",
 					() -> BlockEntityType.Builder.of(EmcPipeBlockEntity::new,
-							ModBlocks.EMC_PIPE.get()).build(null));
+							ProjectEBlocks.EMC_PIPE.get()).build(null));
 
 	public static final RegistryObject<BlockEntityType<AutoVendingMachineBlockEntity>> AUTO_VENDING_MACHINE =
 			BLOCK_ENTITIES.register("auto_vending_machine",
 					() -> BlockEntityType.Builder.of(AutoVendingMachineBlockEntity::new,
-							ModBlocks.AUTO_VENDING_MACHINE.get()).build(null));
+							ProjectEBlocks.AUTO_VENDING_MACHINE.get()).build(null));
 
-	private ModBlockEntities() {
+	private ProjectEBlockEntities() {
 	}
 
 	public static void register(IEventBus modEventBus) {

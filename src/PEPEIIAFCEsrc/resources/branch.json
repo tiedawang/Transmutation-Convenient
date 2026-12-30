@@ -7,11 +7,12 @@
   "side": "BOTH",
   "resources": true,
   "requires": {
-    "transmutationconvenient": "${root_version_range}",
+    "transmutationconvenient": "${root_version_range}"
+  },
+  "optional": {
     "projecte": "[1.0.1,)",
     "projecteintegration": "[7.2.5,)",
     "iceandfire": "[0,)"
   },
-  "optional": {},
   "mixins": []
 }

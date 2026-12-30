@@ -9,14 +9,15 @@
 *目前僅支持 Forge + 1.20.1 的《Minecraft》版本*
 
 ### 必要的前置模組，缺失可能導致遊戲無法啟動：
-- 《Just Enough Items》
-- 《ProjectE》
+- 无
 
 ### 非必要的前置模組，缺失可能導致部分內容缺失：
 - 《Re:Avaritia》
 - 《Colytra》
 - 《Ice And Fire Community Edition》
 - 《Curios API》
+- 《Just Enough Items》
+- 《ProjectE》
 
 ---
 

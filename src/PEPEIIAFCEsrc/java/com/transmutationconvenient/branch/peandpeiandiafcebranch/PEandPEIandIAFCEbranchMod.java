@@ -7,8 +7,9 @@ import net.minecraftforge.fml.common.Mod;
  * PEandPEIandIAFCEbranch 的 Forge 巢狀模組入口。
  *
  * <p>這個 Branch 的 mapper 只在冰火社區版（CE）環境真正生效；原版冰火仍由
- * ProjectE Integration 原本的映射器處理。Branch 本身在 ProjectE、ProjectE
- * Integration 與 Ice and Fire 都存在時載入，狀態與 Root 的 metadata 檢查一致。
+ * ProjectE Integration 原本的映射器處理。第三方模組全部是選填依賴：
+ * ProjectE、ProjectE Integration 或 Ice and Fire 不存在時仍載入這個 Branch，
+ * 只是不註冊依賴它們的功能。
  */
 @Mod(PEandPEIandIAFCEbranch.MOD_ID)
 public final class PEandPEIandIAFCEbranchMod {
@@ -20,17 +21,17 @@ public final class PEandPEIandIAFCEbranchMod {
 			return;
 		}
 		if (!ModList.get().isLoaded("projecte")) {
-			PEandPEIandIAFCEbranch.LOGGER.info("[{}] 跳過：缺少必要模組 {}。",
+			PEandPEIandIAFCEbranch.LOGGER.info("[{}] Branch 已載入；缺少選填模組 {}，相關功能停用。",
 					PEandPEIandIAFCEbranch.MOD_ID, "projecte");
 			return;
 		}
 		if (!ModList.get().isLoaded("iceandfire")) {
-			PEandPEIandIAFCEbranch.LOGGER.info("[{}] 跳過：缺少必要模組 {}。",
+			PEandPEIandIAFCEbranch.LOGGER.info("[{}] Branch 已載入；缺少選填模組 {}，相關功能停用。",
 					PEandPEIandIAFCEbranch.MOD_ID, "iceandfire");
 			return;
 		}
 		if (!ModList.get().isLoaded("projecteintegration")) {
-			PEandPEIandIAFCEbranch.LOGGER.info("[{}] 跳過：缺少必要模組 {}。",
+			PEandPEIandIAFCEbranch.LOGGER.info("[{}] Branch 已載入；缺少選填模組 {}，相關功能停用。",
 					PEandPEIandIAFCEbranch.MOD_ID, "projecteintegration");
 			return;
 		}

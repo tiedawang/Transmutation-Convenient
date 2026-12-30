@@ -5,8 +5,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import com.transmutationconvenient.machine.AutoVendingMachineBlock;
-import com.transmutationconvenient.machine.AutoVendingMachineBlockEntity;
+import com.transmutationconvenient.compat.ProjectEVendingCompat;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -109,18 +108,10 @@ public class BlackHoleBucketItem extends Item {
 		if (player == null || !player.isShiftKeyDown()) {
 			return InteractionResult.PASS;
 		}
-		Level level = context.getLevel();
-		BlockPos pos = context.getClickedPos();
-		if (!(level.getBlockState(pos).getBlock() instanceof AutoVendingMachineBlock)) {
+		if (!ModList.get().isLoaded("projecte")) {
 			return InteractionResult.PASS;
 		}
-		if (level.isClientSide()) {
-			return InteractionResult.SUCCESS;
-		}
-		if (level.getBlockEntity(pos) instanceof AutoVendingMachineBlockEntity machine) {
-			machine.sellBucketContents(context.getItemInHand());
-		}
-		return InteractionResult.SUCCESS;
+		return ProjectEVendingCompat.sellBucketContents(context);
 	}
 
 	/**

@@ -1,7 +1,7 @@
 package com.transmutationconvenient.client;
 
 import com.transmutationconvenient.branch.tcaddbranch.TCaddbranch;
-import com.transmutationconvenient.registry.ModBlocks;
+import com.transmutationconvenient.registry.ProjectEBlocks;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraftforge.api.distmarker.Dist;
@@ -28,6 +28,6 @@ public final class EmcPipeClientSetup {
 	@SubscribeEvent
 	public static void onClientSetup(FMLClientSetupEvent event) {
 		event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(
-				ModBlocks.EMC_PIPE.get(), RenderType.cutoutMipped()));
+				ProjectEBlocks.EMC_PIPE.get(), RenderType.cutoutMipped()));
 	}
 }

@@ -11,8 +11,10 @@ import java.util.Set;
 /**
  * TCaddbranch 的 Mixin 開關。
  *
- * <p>ProjectE 缺席時整份設定不套用；Embeddium 的 {@code WorldSlice} mixin
- * 只在 Embeddium 存在時套用（它同時有 {@code @Pseudo}，這裡是第二道保險）。
+ * <p>只有「記下轉化桌／自動販賣機主人」的 mixin 真的需要 ProjectE；ProjectE
+ * 缺席時只跳過那一支。黎明機器、連擊石等原版目標的 mixin 不受第三方模組影響。
+ * Embeddium 的 {@code WorldSlice} mixin 只在 Embeddium 存在時套用（它同時有
+ * {@code @Pseudo}，這裡是第二道保險）。
  */
 public final class TCaddbranchMixinPlugin implements IMixinConfigPlugin {
 
@@ -27,8 +29,8 @@ public final class TCaddbranchMixinPlugin implements IMixinConfigPlugin {
 
 	@Override
 	public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-		if (LoadingModList.get().getModFileById("projecte") == null) {
-			return false;
+		if (mixinClassName.endsWith("BlockItemPlaceMixin")) {
+			return LoadingModList.get().getModFileById("projecte") != null;
 		}
 		if (mixinClassName.endsWith("EmbeddiumWorldSliceMixin")) {
 			return LoadingModList.get().getModFileById("embeddium") != null;

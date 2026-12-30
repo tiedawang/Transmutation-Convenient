@@ -7,9 +7,10 @@
   "side": "BOTH",
   "resources": true,
   "requires": {
-    "transmutationconvenient": "${root_version_range}",
+    "transmutationconvenient": "${root_version_range}"
+  },
+  "optional": {
     "iceandfire": "[0,)"
   },
-  "optional": {},
   "mixins": []
 }

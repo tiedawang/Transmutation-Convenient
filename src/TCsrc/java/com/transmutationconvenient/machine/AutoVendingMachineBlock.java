@@ -1,6 +1,6 @@
 package com.transmutationconvenient.machine;
 
-import com.transmutationconvenient.registry.ModBlockEntities;
+import com.transmutationconvenient.registry.ProjectEBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -51,7 +51,7 @@ public class AutoVendingMachineBlock extends BaseEntityBlock {
 		if (level.isClientSide()) {
 			return null;
 		}
-		return createTickerHelper(type, ModBlockEntities.AUTO_VENDING_MACHINE.get(),
+		return createTickerHelper(type, ProjectEBlockEntities.AUTO_VENDING_MACHINE.get(),
 				AutoVendingMachineBlockEntity::serverTick);
 	}
 

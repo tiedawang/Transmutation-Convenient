@@ -7,10 +7,10 @@
   "side": "BOTH",
   "resources": true,
   "requires": {
-    "transmutationconvenient": "${root_version_range}",
-    "projecte": "[1.0.1,)"
+    "transmutationconvenient": "${root_version_range}"
   },
   "optional": {
+    "projecte": "[1.0.1,)",
     "curios": "[5,)",
     "avaritia": "[1.4,)",
     "embeddium": "[0,)"

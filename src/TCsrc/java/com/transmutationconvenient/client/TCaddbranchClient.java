@@ -3,6 +3,7 @@ package com.transmutationconvenient.client;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModList;
 
 /**
  * TCaddbranch 的客戶端註冊入口。
@@ -25,6 +26,8 @@ public final class TCaddbranchClient {
 
 		modEventBus.addListener(BlackHoleBucketClientSetup::onRegisterKeyMappings);
 		modEventBus.addListener(BlackHoleBucketClientSetup::onClientSetup);
-		modEventBus.addListener(EmcPipeClientSetup::onClientSetup);
+		if (ModList.get().isLoaded("projecte")) {
+			modEventBus.addListener(EmcPipeClientSetup::onClientSetup);
+		}
 	}
 }

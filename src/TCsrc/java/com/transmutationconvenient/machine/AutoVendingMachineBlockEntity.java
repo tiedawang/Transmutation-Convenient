@@ -3,7 +3,7 @@ package com.transmutationconvenient.machine;
 import com.transmutationconvenient.bucket.BucketStorage;
 import com.transmutationconvenient.compat.ProjectEBridge;
 import com.transmutationconvenient.pipe.EmcTableOwners;
-import com.transmutationconvenient.registry.ModBlockEntities;
+import com.transmutationconvenient.registry.ProjectEBlockEntities;
 import moze_intel.projecte.api.capabilities.block_entity.IEmcStorage.EmcAction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -56,7 +56,7 @@ public class AutoVendingMachineBlockEntity extends BlockEntity implements Contai
 	private long pendingEmc;
 
 	public AutoVendingMachineBlockEntity(BlockPos pos, BlockState state) {
-		super(ModBlockEntities.AUTO_VENDING_MACHINE.get(), pos, state);
+		super(ProjectEBlockEntities.AUTO_VENDING_MACHINE.get(), pos, state);
 	}
 
 	/** 服務端每個遊戲刻跑一次；客戶端沒有方塊實體邏輯。 */

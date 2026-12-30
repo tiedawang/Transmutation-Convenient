@@ -1,6 +1,6 @@
 package com.transmutationconvenient.pipe;
 
-import com.transmutationconvenient.registry.ModBlockEntities;
+import com.transmutationconvenient.registry.ProjectEBlockEntities;
 import moze_intel.projecte.api.capabilities.PECapabilities;
 import moze_intel.projecte.api.capabilities.block_entity.IEmcStorage;
 import net.minecraft.core.BlockPos;
@@ -45,7 +45,7 @@ public class EmcPipeBlockEntity extends BlockEntity implements IEmcStorage {
 	private EmcNetwork network;
 
 	public EmcPipeBlockEntity(BlockPos pos, BlockState state) {
-		super(ModBlockEntities.EMC_PIPE.get(), pos, state);
+		super(ProjectEBlockEntities.EMC_PIPE.get(), pos, state);
 	}
 
 	/**

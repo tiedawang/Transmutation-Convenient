@@ -9,14 +9,15 @@
 *Currently only supports Minecraft 1.20.1 on Forge.*
 
 ### Required mods — missing one may prevent the game from launching:
-- Just Enough Items
-- ProjectE
+- None
 
 ### Optional mods — missing one may cause some content to be unavailable:
 - Re:Avaritia
 - Colytra
 - Ice and Fire: Community Edition
 - Curios API
+- Just Enough Items
+- ProjectE
 
 ---
 

@@ -1,7 +1,7 @@
 package com.transmutationconvenient.pipe;
 
-import com.transmutationconvenient.registry.ModBlockEntities;
-import com.transmutationconvenient.registry.ModItems;
+import com.transmutationconvenient.registry.ProjectEBlockEntities;
+import com.transmutationconvenient.registry.ProjectEItems;
 import moze_intel.projecte.api.capabilities.PECapabilities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -108,7 +108,7 @@ public class EmcPipeBlock extends BaseEntityBlock {
 		if (level.isClientSide()) {
 			return null;
 		}
-		return createTickerHelper(type, ModBlockEntities.EMC_PIPE.get(), EmcPipeBlockEntity::serverTick);
+		return createTickerHelper(type, ProjectEBlockEntities.EMC_PIPE.get(), EmcPipeBlockEntity::serverTick);
 	}
 
 	/**
@@ -125,7 +125,7 @@ public class EmcPipeBlock extends BaseEntityBlock {
 	 */
 	@Override
 	public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-		return context.isHoldingItem(ModItems.EMC_PIPE.get()) ? Shapes.block() : SHAPES[shapeIndex(state)];
+		return context.isHoldingItem(ProjectEItems.EMC_PIPE.get()) ? Shapes.block() : SHAPES[shapeIndex(state)];
 	}
 
 	/** 某一方向伸出的一段管子 —— 與 {@code emc_pipe_arm.json} 的模型元素一致。 */

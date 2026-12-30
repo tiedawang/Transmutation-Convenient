@@ -8,9 +8,8 @@ import org.slf4j.LoggerFactory;
 /**
  * PEandRAbranch 的 Forge 巢狀模組入口。
  *
- * <p>由 Forge 的 JarJar 從 Root JAR 載入；Root 的 branch.json 保留同一份
- * 依賴宣告，供 Root 記錄狀態。必要模組不存在時，這個 Branch 會在這裡自我
- * 停用，不註冊任何功能。
+ * <p>由 Forge 的 JarJar 從 Root JAR 載入。第三方模組全部是選填依賴：
+ * ProjectE 或 Re:Avaritia 不存在時仍載入這個 Branch，只是不註冊依賴它們的功能。
  */
 @Mod(PEandRAbranch.MOD_ID)
 public final class PEandRAbranchMod {
@@ -23,11 +22,13 @@ public final class PEandRAbranchMod {
 			return;
 		}
 		if (!ModList.get().isLoaded("projecte")) {
-			LOGGER.info("[{}] 跳過：缺少必要模組 {}。", PEandRAbranch.MOD_ID, "projecte");
+			LOGGER.info("[{}] Branch 已載入；缺少選填模組 {}，相關功能停用。",
+					PEandRAbranch.MOD_ID, "projecte");
 			return;
 		}
 		if (!ModList.get().isLoaded("avaritia")) {
-			LOGGER.info("[{}] 跳過：缺少必要模組 {}。", PEandRAbranch.MOD_ID, "avaritia");
+			LOGGER.info("[{}] Branch 已載入；缺少選填模組 {}，相關功能停用。",
+					PEandRAbranch.MOD_ID, "avaritia");
 			return;
 		}
 		LOGGER.info("[{}] Forge Branch 已載入：終焉鍛造台與無盡貪婪工作台 EMC。", PEandRAbranch.MOD_ID);
