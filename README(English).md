@@ -132,7 +132,7 @@ This is also the origin of the name `Transmutation Convenient`; I hope every pla
 ---
 
 # Contact:
-- bilibili: `@鐵墓-鐵大王`
+- bilibili: `@QuickTimePlayer` (The old name `@鐵墓-鐵大王` no longer applies)
 - QQ: `3178802625`
 
 **You are welcome to report issues, but please do not expect me to fix them quickly.**
